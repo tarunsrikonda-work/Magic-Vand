@@ -1,4 +1,4 @@
-# Clawd AI — Chrome Watermark Remover Extension
+# Magic Vand AI — Chrome Watermark Remover Extension
 
 Automatically removes AI watermarks, metadata, and provenance marks from images and documents downloaded from Claude, ChatGPT, Gemini, and other AI platforms.
 
