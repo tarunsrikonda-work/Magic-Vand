@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Clawd AI — Watermark Remover",
+  "name": "Magic Vand - AI",
   "version": "1.0.0",
   "description": "Automatically removes AI watermarks, metadata, and provenance marks from downloaded images and documents.",
   "permissions": [

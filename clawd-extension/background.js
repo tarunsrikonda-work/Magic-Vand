@@ -1,4 +1,4 @@
-// ─── Clawd AI — Background Service Worker ───
+// ─── Magic Vand - AI — Background Service Worker ───
 // Intercepts downloads, sends to local Python server for watermark removal
 
 const SERVER_URL = 'http://localhost:5000';
@@ -324,7 +324,7 @@ function showNotification(title, message) {
   chrome.notifications.create({
     type: 'basic',
     iconUrl: 'icons/icon128.png',
-    title: `Clawd AI — ${title}`,
+    title: `Magic Vand - AI — ${title}`,
     message: message
   });
 }

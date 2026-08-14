@@ -1,4 +1,4 @@
-// ─── Clawd AI Dashboard Controller ───
+// ─── Magic Vand - AI Dashboard Controller ───
 
 const SERVER_URL = 'http://localhost:5000';
 

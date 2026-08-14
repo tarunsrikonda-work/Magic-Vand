@@ -1,4 +1,4 @@
-// ─── Clawd AI — Content Script ───
+// ─── Magic Vand - AI — Content Script ───
 // Runs on AI platforms to add watermark removal capabilities
 
 (function() {
@@ -77,7 +77,7 @@
     const btn = document.createElement('button');
     btn.className = CLAWD_CLASS;
     btn.innerHTML = '🧹';
-    btn.title = 'Remove AI Watermark (Clawd AI)';
+    btn.title = 'Remove AI Watermark (Magic Vand - AI)';
     
     Object.assign(btn.style, {
       position: 'absolute',
@@ -138,7 +138,7 @@
         });
       } catch (err) {
         btn.innerHTML = '❌';
-        console.error('[Clawd AI]', err);
+        console.error('[Magic Vand - AI]', err);
       }
     });
 
@@ -156,6 +156,6 @@
 
     if (!isImage && !isDoc && !link.hasAttribute('download')) return;
 
-    link.title = (link.title || '') + ' (Clawd AI will clean this on download)';
+    link.title = (link.title || '') + ' (Magic Vand - AI will clean this on download)';
   }
 })();

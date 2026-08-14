@@ -1,4 +1,4 @@
-# Magic Vand AI — Chrome Watermark Remover Extension
+# Magic Vand - AI — Watermark Remover Extension
 
 Automatically removes AI watermarks, metadata, and provenance marks from images and documents downloaded from Claude, ChatGPT, Gemini, and other AI platforms.
 
@@ -20,7 +20,7 @@ Automatically removes AI watermarks, metadata, and provenance marks from images 
 3. First run will install dependencies automatically (~2 minutes)
 4. Keep the terminal window open — you'll see:
    ```
-   Clawd AI — Watermark Removal Server
+   Magic Vand - AI — Watermark Removal Server
    Server: http://localhost:5000
    Ready!
    ```
@@ -31,7 +31,7 @@ Automatically removes AI watermarks, metadata, and provenance marks from images 
 2. Enable **Developer mode** (toggle in top-right corner)
 3. Click **"Load unpacked"**
 4. Select the `clawd-extension/` folder
-5. The Clawd AI icon appears in your toolbar
+5. The Magic Vand - AI icon appears in your toolbar
 
 ### Step 3: Use it
 
@@ -51,7 +51,7 @@ No Chrome Web Store publishing needed. No API keys. Everything runs locally.
 
 ## Extension Popup
 
-Click the Clawd AI icon in Chrome toolbar to:
+Click the Magic Vand - AI icon in Chrome toolbar to:
 
 - **Toggle auto-processing** on/off
 - **Switch removal mode** (Standard / Visible Only / Metadata / Full Clean)
