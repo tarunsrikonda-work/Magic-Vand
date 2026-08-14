@@ -11,7 +11,7 @@ const ALL_EXTENSIONS = [...IMAGE_EXTENSIONS, ...DOCUMENT_EXTENSIONS];
 let isEnabled = true;
 let removalMode = 'visible_metadata'; // visible_metadata | visible | metadata | all
 let processedCount = 0;
-let processingQueue = new Map();
+let selfTriggeredDownloads = new Set();
 
 // Load saved settings
 chrome.storage.local.get(['isEnabled', 'removalMode', 'processedCount'], (data) => {
@@ -23,33 +23,16 @@ chrome.storage.local.get(['isEnabled', 'removalMode', 'processedCount'], (data) 
 
 // ─── Download Interception ───
 
-chrome.downloads.onCreated.addListener(async (downloadItem) => {
-  if (!isEnabled) return;
-
-  const url = downloadItem.url || '';
-  const filename = downloadItem.filename || downloadItem.finalUrl || url;
-
-  // Check if this is a file type we should process
-  if (!shouldProcess(filename, url, downloadItem.mime)) return;
-
-  // Don't process our own cleaned downloads
-  if (url.startsWith(SERVER_URL)) return;
-  if (processingQueue.has(downloadItem.id)) return;
-
-  // Mark as being processed
-  processingQueue.set(downloadItem.id, true);
-
-  console.log(`[Clawd AI] Intercepted download: ${filename}`);
-  updateBadge('⏳');
-});
-
 chrome.downloads.onChanged.addListener(async (delta) => {
   if (!isEnabled) return;
-  if (!processingQueue.has(delta.id)) return;
 
   // Wait for the download to complete
   if (delta.state && delta.state.current === 'complete') {
-    processingQueue.delete(delta.id);
+    // If it's a self-triggered download, ignore it and clean up the set
+    if (selfTriggeredDownloads.has(delta.id)) {
+      selfTriggeredDownloads.delete(delta.id);
+      return;
+    }
 
     // Get the full download info
     chrome.downloads.search({ id: delta.id }, async (results) => {
@@ -58,15 +41,20 @@ chrome.downloads.onChanged.addListener(async (delta) => {
 
       // Skip if it's from our server
       if (item.url && item.url.startsWith(SERVER_URL)) return;
+      
+      // Skip if it's already a cleaned file
+      if (item.filename && item.filename.includes('_clean')) return;
 
-      console.log(`[Clawd AI] Processing completed download: ${item.filename}`);
+      // Check if this is a file type we should process
+      const ext = getExtension(item.filename);
+      const isImage = IMAGE_EXTENSIONS.includes(ext);
+      const isDoc = DOCUMENT_EXTENSIONS.includes(ext);
+
+      if (!isImage && !isDoc) return;
+
+      console.log(`[Clawd AI] Intercepted completed download: ${item.filename}`);
       await processFile(item);
     });
-  }
-
-  // Clean up if download was cancelled/interrupted
-  if (delta.state && (delta.state.current === 'interrupted' || delta.state.current === 'cancelled')) {
-    processingQueue.delete(delta.id);
   }
 });
 
@@ -115,19 +103,28 @@ async function processFile(downloadItem) {
     const ext = getExtension(filePath);
     const isDocument = DOCUMENT_EXTENSIONS.includes(ext);
 
-    // Fetch the file content from the local file via the download URL
-    // We need to re-read from the original URL or use the file
-    const response = await fetch(downloadItem.url);
-    if (!response.ok) {
-      // If we can't re-fetch from URL, that's okay for local files
-      console.log('[Clawd AI] Cannot re-fetch from URL, file already saved locally');
-      // For locally saved files, we'll send the path to the server
-      await processFilePath(filePath, isDocument);
-      return;
+    let fetchedSuccessfully = false;
+
+    // We only try to fetch if it's a web URL and not a blob or local file
+    if (downloadItem.url && !downloadItem.url.startsWith('blob:') && !downloadItem.url.startsWith('file:')) {
+      try {
+        console.log('[Clawd AI] Fetching original file from URL:', downloadItem.url);
+        const response = await fetch(downloadItem.url);
+        if (response.ok) {
+          const blob = await response.blob();
+          await sendToServer(blob, filePath, isDocument);
+          fetchedSuccessfully = true;
+        }
+      } catch (fetchErr) {
+        console.log('[Clawd AI] URL fetch failed, falling back to local file path:', fetchErr);
+      }
     }
 
-    const blob = await response.blob();
-    await sendToServer(blob, filePath, isDocument);
+    // Fallback: send the file path to the server for processing directly on the filesystem
+    if (!fetchedSuccessfully) {
+      console.log('[Clawd AI] Processing local file path on disk:', filePath);
+      await processFilePath(filePath, isDocument);
+    }
 
   } catch (error) {
     console.error('[Clawd AI] Processing error:', error);
@@ -215,8 +212,11 @@ async function sendToServer(blob, filename, isDocument) {
     saveAs: false
   }, (downloadId) => {
     if (chrome.runtime.lastError) {
-      console.error('[Clawd AI] Download error:', chrome.runtime.lastError);
+      console.log('[Clawd AI] Download error:', chrome.runtime.lastError);
     } else {
+      if (downloadId) {
+        selfTriggeredDownloads.add(downloadId);
+      }
       processedCount++;
       chrome.storage.local.set({ processedCount });
       updateBadge('✓');
