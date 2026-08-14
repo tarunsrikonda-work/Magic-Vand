@@ -3,6 +3,12 @@ venv/
 node_modules/
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
 
 # OS files
 .DS_Store
@@ -16,10 +22,18 @@ Thumbs.db
 *.tmp
 *.log
 
-# The large zip and extracted library (users will install via pip)
+# Only exclude the raw zip (the extracted library source is included)
 remove-ai-watermarks-main.zip
-remove-ai-watermarks-main/
 
 # Compiled extension
 *.crx
 *.pem
+
+# Large binary model/data files inside the library
+remove-ai-watermarks-main/data/synthid/
+remove-ai-watermarks-main/data/evaluations/
+remove-ai-watermarks-main/.sc/
+remove-ai-watermarks-main/tmp/
+
+# Lock file (very large, optional)
+# remove-ai-watermarks-main/uv.lock
