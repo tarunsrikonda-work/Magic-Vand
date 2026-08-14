@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clawd AI</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-brand">
+        <img src="icons/icon128.png" alt="Clawd AI" class="header-logo">
+        <div>
+          <h1 class="header-title">Clawd AI</h1>
+          <span class="header-subtitle">Watermark Remover</span>
+        </div>
+      </div>
+      <div class="server-status" id="serverStatus">
+        <span class="status-dot" id="statusDot"></span>
+        <span class="status-text" id="statusText">Checking…</span>
+      </div>
+    </header>
+
+    <!-- Main Toggle -->
+    <section class="section toggle-section">
+      <div class="toggle-row">
+        <div>
+          <span class="toggle-label">Auto-Remove</span>
+          <span class="toggle-desc">Process downloads automatically</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="enableToggle" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Removal Mode -->
+    <section class="section">
+      <h2 class="section-title">Removal Mode</h2>
+      <div class="mode-grid">
+        <button class="mode-btn active" data-mode="visible_metadata">
+          <span class="mode-icon">🧹</span>
+          <span class="mode-name">Standard</span>
+          <span class="mode-desc">Visible marks + metadata</span>
+        </button>
+        <button class="mode-btn" data-mode="visible">
+          <span class="mode-icon">👁</span>
+          <span class="mode-name">Visible Only</span>
+          <span class="mode-desc">Remove visible marks</span>
+        </button>
+        <button class="mode-btn" data-mode="metadata">
+          <span class="mode-icon">📋</span>
+          <span class="mode-name">Metadata</span>
+          <span class="mode-desc">Strip AI metadata</span>
+        </button>
+        <button class="mode-btn" data-mode="all">
+          <span class="mode-icon">⚡</span>
+          <span class="mode-name">Full Clean</span>
+          <span class="mode-desc">All + invisible (GPU)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="section stats-section">
+      <div class="stat">
+        <span class="stat-value" id="processedCount">0</span>
+        <span class="stat-label">Files Cleaned</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-value" id="sessionCount">0</span>
+        <span class="stat-label">This Session</span>
+      </div>
+    </section>
+
+    <!-- Recent Activity -->
+    <section class="section">
+      <h2 class="section-title">Recent Activity</h2>
+      <div class="history-list" id="historyList">
+        <div class="history-empty">
+          <span class="history-empty-icon">📭</span>
+          <span>No files processed yet</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Supported Types -->
+    <section class="section types-section">
+      <h2 class="section-title">Supported Types</h2>
+      <div class="type-tags">
+        <span class="type-tag">PNG</span>
+        <span class="type-tag">JPG</span>
+        <span class="type-tag">WebP</span>
+        <span class="type-tag">HEIC</span>
+        <span class="type-tag">AVIF</span>
+        <span class="type-tag">TIFF</span>
+        <span class="type-tag">PDF</span>
+        <span class="type-tag">DOCX</span>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span class="footer-text">v1.0.0 · Server: localhost:5000</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
