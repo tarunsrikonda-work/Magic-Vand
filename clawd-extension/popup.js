@@ -8,8 +8,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const sessionCount = document.getElementById('sessionCount');
   const historyList = document.getElementById('historyList');
   const modeBtns = document.querySelectorAll('.mode-btn');
+  const btnOpenDashboard = document.getElementById('btnOpenDashboard');
 
   let sessionProcessed = 0;
+
+  // ─── Open Dashboard ───
+  btnOpenDashboard.addEventListener('click', () => {
+    chrome.tabs.create({ url: chrome.runtime.getURL('dashboard.html') });
+  });
 
   // ─── Load State ───
   

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clawd AI — Manual Watermark Removal Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="icons/icon128.png" alt="Clawd AI" class="logo">
+        <div class="brand-text">
+          <h2>Clawd AI</h2>
+          <span>Watermark Remover</span>
+        </div>
+      </div>
+      
+      <nav class="nav-menu">
+        <button class="nav-item active" id="navManual">
+          <span class="icon">🧹</span> Manual Cleaner
+        </button>
+        <button class="nav-item" id="navHistory">
+          <span class="icon">📜</span> Processing History
+        </button>
+        <button class="nav-item" id="navInfo">
+          <span class="icon">ℹ️</span> System Info & Help
+        </button>
+      </nav>
+
+      <div class="server-status-card">
+        <div class="status-indicator">
+          <span class="status-dot" id="serverDot"></span>
+          <span class="status-label" id="serverText">Checking Server...</span>
+        </div>
+        <div class="server-details" id="serverDetails">
+          localhost:5000
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <span>Version 1.0.0</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- HEADER -->
+      <header class="content-header">
+        <div class="header-info">
+          <h1 id="pageTitle">Manual Cleaner</h1>
+          <p id="pageDescription">Drag & drop or upload any image/document to remove AI watermarks instantly.</p>
+        </div>
+      </header>
+
+      <!-- PAGE 1: MANUAL CLEANER -->
+      <div class="page-section" id="pageManualSection">
+        <div class="cleaner-grid">
+          
+          <!-- Control Panel (Left Column) -->
+          <div class="panel settings-panel">
+            <h3>Processing Settings</h3>
+            
+            <div class="form-group">
+              <label>Removal Mode</label>
+              <div class="settings-modes">
+                <label class="mode-radio">
+                  <input type="radio" name="dashMode" value="visible_metadata" checked>
+                  <div class="mode-info">
+                    <span class="mode-title">Standard Clean</span>
+                    <span class="mode-desc">Visible watermarks + metadata (Recommended)</span>
+                  </div>
+                </label>
+                
+                <label class="mode-radio">
+                  <input type="radio" name="dashMode" value="visible">
+                  <div class="mode-info">
+                    <span class="mode-title">Visible Marks Only</span>
+                    <span class="mode-desc">Remove sparkles/logos without changing metadata</span>
+                  </div>
+                </label>
+                
+                <label class="mode-radio">
+                  <input type="radio" name="dashMode" value="metadata">
+                  <div class="mode-info">
+                    <span class="mode-title">Metadata Only</span>
+                    <span class="mode-desc">Strip EXIF, C2PA, XMP data. Extremely fast.</span>
+                  </div>
+                </label>
+                
+                <label class="mode-radio">
+                  <input type="radio" name="dashMode" value="all">
+                  <div class="mode-info">
+                    <span class="mode-title">Full Clean (GPU)</span>
+                    <span class="mode-desc">Disrupts invisible pixel watermarks (Requires CUDA)</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="supported-box">
+              <h4>Supported Formats</h4>
+              <ul>
+                <li><strong>Images:</strong> PNG, JPG, JPEG, WebP, HEIC, AVIF, TIFF</li>
+                <li><strong>Documents:</strong> PDF, DOCX</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Drop & Preview Area (Right Column) -->
+          <div class="panel workspace-panel">
+            <div class="dropzone" id="dropzone">
+              <input type="file" id="fileInput" class="file-input" accept="image/*,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+              <div class="dropzone-prompt">
+                <span class="dropzone-icon">📤</span>
+                <h3>Drag & drop your file here</h3>
+                <p>or click to browse from your computer</p>
+              </div>
+            </div>
+
+            <!-- Loader / Processing state -->
+            <div class="processing-loader hidden" id="processingLoader">
+              <div class="spinner"></div>
+              <h3>Cleaning watermark...</h3>
+              <p>This will take only a few seconds.</p>
+              <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar"></div>
+              </div>
+            </div>
+
+            <!-- Preview panel -->
+            <div class="preview-container hidden" id="previewContainer">
+              <div class="preview-header">
+                <h3>Cleaned File Ready!</h3>
+                <div class="preview-actions">
+                  <button class="btn btn-secondary" id="btnReset">Upload Another</button>
+                  <button class="btn btn-primary" id="btnDownload">Download Clean File</button>
+                </div>
+              </div>
+
+              <div class="preview-body">
+                <div class="preview-box" id="previewImgBox">
+                  <div class="preview-label">Cleaned Image Preview</div>
+                  <img id="cleanedImage" src="" alt="Cleaned image preview">
+                </div>
+                
+                <div class="preview-box doc-preview hidden" id="previewDocBox">
+                  <div class="preview-icon">📄</div>
+                  <div class="preview-doc-info">
+                    <h4 id="cleanedDocName">document_clean.pdf</h4>
+                    <p id="cleanedDocMeta">Document Metadata Stripped successfully.</p>
+                  </div>
+                </div>
+
+                <div class="results-stats">
+                  <div class="stat-row">
+                    <span>Original Size:</span>
+                    <span id="statOrigSize">-</span>
+                  </div>
+                  <div class="stat-row">
+                    <span>Operations Done:</span>
+                    <span id="statOps">-</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE 2: HISTORY -->
+      <div class="page-section hidden" id="pageHistorySection">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Files Cleaned Recently</h3>
+            <button class="btn btn-secondary btn-sm" id="btnClearHistory">Clear History</button>
+          </div>
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Original File</th>
+                <th>Cleaned File</th>
+                <th>Processed Mode</th>
+                <th>Date & Time</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PAGE 3: INFO & HELP -->
+      <div class="page-section hidden" id="pageInfoSection">
+        <div class="info-grid">
+          <div class="panel">
+            <h3>How it works</h3>
+            <div class="info-content">
+              <p>Clawd AI removes hidden watermark and metadata tags added to files by artificial intelligence generators like Claude, Gemini, ChatGPT, and Midjourney.</p>
+              
+              <h4>1. Visible Watermarks</h4>
+              <p>Reconstructs pixels in targeted locations (such as the Gemini sparkle or vendor text boxes) using local inpainting backends (OpenCV / LaMa) to restore the background naturally.</p>
+              
+              <h4>2. Metadata Stripping</h4>
+              <p>Locates and deletes headers containing AI credentials, such as C2PA signatures, EXIF data, XMP tags, and other generator-specific parameter markers.</p>
+
+              <h4>3. Document Cleaning</h4>
+              <p>Strips identity markers, creator entries, and metadata properties from PDF and DOCX files to prevent AI detection signatures.</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Server Diagnostics</h3>
+            <div class="diagnostics-list">
+              <div class="diag-item">
+                <span class="diag-label">Flask Server Status</span>
+                <span class="diag-val success" id="diagServer">Online</span>
+              </div>
+              <div class="diag-item">
+                <span class="diag-label">Visible Removal Engine</span>
+                <span class="diag-val" id="diagVisible">Available</span>
+              </div>
+              <div class="diag-item">
+                <span class="diag-label">Metadata Stripper</span>
+                <span class="diag-val" id="diagMetadata">Available</span>
+              </div>
+              <div class="diag-item">
+                <span class="diag-label">Invisible (GPU) support</span>
+                <span class="diag-val" id="diagInvisible">Not Available</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+  
+  <script src="dashboard.js"></script>
+</body>
+</html>
