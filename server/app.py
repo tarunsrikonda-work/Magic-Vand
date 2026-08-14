@@ -28,6 +28,13 @@ SRC_DIR = PROJECT_ROOT / "src"
 if SRC_DIR.exists():
     sys.path.insert(0, str(SRC_DIR))
 
+# Also try the installed package (pip install remove-ai-watermarks)
+# by making sure site-packages is reachable
+import site
+for sp in site.getsitepackages():
+    if sp not in sys.path:
+        sys.path.append(sp)
+
 app = Flask(__name__)
 CORS(app, origins=["chrome-extension://*", "http://localhost:*"])
 
@@ -235,9 +242,9 @@ def identify_watermarks():
             
             return jsonify({
                 'filename': uploaded.filename,
-                'signals_found': bool(report.visible_marks or report.metadata_signals),
-                'visible_marks': list(report.visible_marks) if hasattr(report, 'visible_marks') else [],
-                'has_metadata': bool(report.metadata_signals) if hasattr(report, 'metadata_signals') else False,
+                'signals_found': bool(getattr(report, 'watermarks', []) or getattr(report, 'signals', [])),
+                'visible_marks': list(report.watermarks) if hasattr(report, 'watermarks') else [],
+                'has_metadata': bool(getattr(report, 'ai_from_metadata', False)),
                 'summary': str(report)
             })
         except ImportError:
