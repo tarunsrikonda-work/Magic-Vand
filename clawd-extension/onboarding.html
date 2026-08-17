@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Magic Vand - AI Onboarding</title>
+  <link rel="stylesheet" href="onboarding.css">
+</head>
+<body>
+  <div class="onboarding-container">
+    <div class="card">
+      <div class="brand">
+        <img src="icons/icon128.png" alt="Magic Vand - AI" class="logo">
+        <h1>Magic Vand - AI</h1>
+        <p class="subtitle">Set up your AI Watermark Remover</p>
+      </div>
+
+      <div class="steps-progress">
+        <div class="step active" id="step1-indicator">1. Terms & Conditions</div>
+        <div class="step" id="step2-indicator">2. Connection Test</div>
+      </div>
+
+      <!-- Step 1 Content: Terms & Conditions -->
+      <div class="step-content" id="step1-content">
+        <h2>Terms of Service & Privacy Agreement</h2>
+        <p class="desc">Please review and accept our usage guidelines to activate the extension.</p>
+        
+        <div class="tc-box">
+          <h3>1. Authorized Content Use Only</h3>
+          <p>Magic Vand - AI is designed for content creators, designers, and systems engineers to manage watermarks on media files that they own, have created themselves, or have explicit permission to modify. Do not use this tool to remove copyright markers from stock agencies, commercial marketplaces, or third-party intellectual property without authorization.</p>
+
+          <h3>2. 100% Local Processing & Privacy</h3>
+          <p>Your privacy is guaranteed. All watermark detection, visible inpainting, and metadata modifications occur entirely on your local machine. No images, videos, or documents are ever uploaded to our servers or third-party APIs.</p>
+
+          <h3>3. Anonymous Usage Diagnostics</h3>
+          <p>To help us maintain and optimize the product, the extension reports basic anonymous telemetry (installation ID and a count of files cleaned) to our admin console. No names, filenames, file paths, or file contents are ever collected.</p>
+
+          <h3>4. Disclaimers</h3>
+          <p>This software is provided "as is", without warranty of any kind, express or implied. The inpainting and metadata-removal features rely on best-effort heuristic algorithms and may modify background textures or content details in the process.</p>
+        </div>
+
+        <div class="consent-checkbox">
+          <label class="checkbox-container">
+            <input type="checkbox" id="consentCheck">
+            <span class="checkmark"></span>
+            I agree to the Terms of Service and understand the usage boundaries.
+          </label>
+        </div>
+
+        <button class="btn btn-primary" id="btnNext" disabled>Accept & Continue</button>
+      </div>
+
+      <!-- Step 2 Content: Connection Test -->
+      <div class="step-content hidden" id="step2-content">
+        <h2>Local Server Connection</h2>
+        <p class="desc">The extension requires the local python backend server running in the background to clean watermarks.</p>
+
+        <div class="connection-status-card">
+          <div class="loader-circle" id="connLoader"></div>
+          <div class="status-badge-big offline" id="connBadge">Server Offline</div>
+          <p class="status-detail" id="connDetail">Checking connection to localhost:5000...</p>
+        </div>
+
+        <div class="instructions-card" id="connInstructions">
+          <h3>How to start the server:</h3>
+          <ol>
+            <li>Navigate to the project directory on your PC.</li>
+            <li>Open the <strong>server</strong> folder.</li>
+            <li>Double-click the <strong>start_server.bat</strong> launcher.</li>
+            <li>Keep the command window running in the background.</li>
+          </ol>
+        </div>
+
+        <div class="actions-row">
+          <button class="btn btn-secondary" id="btnBack">Back</button>
+          <button class="btn btn-primary" id="btnFinish" disabled>Finish Setup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="onboarding.js"></script>
+</body>
+</html>

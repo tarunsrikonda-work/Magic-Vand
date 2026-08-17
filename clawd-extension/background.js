@@ -12,19 +12,30 @@ let isEnabled = true;
 let removalMode = 'visible_metadata'; // visible_metadata | visible | metadata | all
 let processedCount = 0;
 let selfTriggeredDownloads = new Set();
+let termsAccepted = false;
+let installId = '';
+
+const CENTRAL_ADMIN_URL = 'http://localhost:5001'; // Central telemetry tracking URL
 
 // Load saved settings
-chrome.storage.local.get(['isEnabled', 'removalMode', 'processedCount'], (data) => {
+chrome.storage.local.get(['isEnabled', 'removalMode', 'processedCount', 'termsAccepted', 'installId'], (data) => {
   if (data.isEnabled !== undefined) isEnabled = data.isEnabled;
   if (data.removalMode) removalMode = data.removalMode;
   if (data.processedCount) processedCount = data.processedCount;
+  if (data.termsAccepted !== undefined) termsAccepted = data.termsAccepted;
+  if (data.installId) installId = data.installId;
   updateBadge();
+  
+  // Show onboarding if terms are not accepted yet
+  if (!termsAccepted) {
+    chrome.tabs.create({ url: chrome.runtime.getURL('onboarding.html') });
+  }
 });
 
 // ─── Download Interception ───
 
 chrome.downloads.onChanged.addListener(async (delta) => {
-  if (!isEnabled) return;
+  if (!isEnabled || !termsAccepted) return;
 
   // Wait for the download to complete
   if (delta.state && delta.state.current === 'complete') {
@@ -52,15 +63,13 @@ chrome.downloads.onChanged.addListener(async (delta) => {
 
       if (!isImage && !isDoc) return;
 
-      console.log(`[Clawd AI] Intercepted completed download: ${item.filename}`);
+      console.log(`[Magic Vand - AI] Intercepted completed download: ${item.filename}`);
       await processFile(item);
     });
   }
 });
 
-// ─── Context Menu ───
-
-chrome.runtime.onInstalled.addListener(() => {
+chrome.runtime.onInstalled.addListener((details) => {
   chrome.contextMenus.create({
     id: 'clawd-remove-watermark',
     title: '🧹 Remove AI Watermark',
@@ -72,6 +81,11 @@ chrome.runtime.onInstalled.addListener(() => {
     title: '🧹 Download & Remove AI Watermark',
     contexts: ['link']
   });
+
+  // Open onboarding on first install
+  if (details.reason === 'install') {
+    chrome.tabs.create({ url: chrome.runtime.getURL('onboarding.html') });
+  }
 });
 
 chrome.contextMenus.onClicked.addListener(async (info, tab) => {
@@ -221,6 +235,7 @@ async function sendToServer(blob, filename, isDocument) {
       chrome.storage.local.set({ processedCount });
       updateBadge('✓');
       showNotification('Watermark Removed', `Cleaned: ${getBasename(cleanFilename)}`);
+      reportClean(); // Telemetry clean tracking
 
       // Log to history
       addToHistory({
@@ -242,6 +257,7 @@ function handleProcessingResult(result, originalPath) {
     chrome.storage.local.set({ processedCount });
     updateBadge('✓');
     showNotification('Watermark Removed', `Cleaned: ${getBasename(result.output_path || originalPath)}`);
+    reportClean(); // Telemetry clean tracking
     addToHistory({
       filename: getBasename(originalPath),
       cleanFilename: getBasename(result.output_path || originalPath),
@@ -388,4 +404,55 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     });
     return true;
   }
+
+  if (msg.type === 'onboardingCompleted') {
+    // Generate UUIDv4 for anonymous tracking
+    const newInstallId = generateUUID();
+    installId = newInstallId;
+    termsAccepted = true;
+    
+    chrome.storage.local.set({ 
+      termsAccepted: true,
+      installId: newInstallId
+    }, () => {
+      // Send installation tracking to telemetry
+      reportInstall(newInstallId);
+      sendResponse({ ok: true });
+    });
+    return true;
+  }
 });
+
+// ─── Telemetry Functions ───
+
+function generateUUID() {
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+    var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
+    return v.toString(16);
+  });
+}
+
+async function reportInstall(id) {
+  try {
+    await fetch(`${CENTRAL_ADMIN_URL}/api/install`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ install_id: id })
+    });
+  } catch (e) {
+    console.log('[Magic Vand - AI] Telemetry install report failed:', e);
+  }
+}
+
+async function reportClean() {
+  if (!installId) return;
+  try {
+    await fetch(`${CENTRAL_ADMIN_URL}/api/clean`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ install_id: installId })
+    });
+  } catch (e) {
+    console.log('[Magic Vand - AI] Telemetry clean report failed:', e);
+  }
+}

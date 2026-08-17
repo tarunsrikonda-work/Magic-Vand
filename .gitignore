@@ -37,3 +37,8 @@ remove-ai-watermarks-main/tmp/
 
 # Lock file (very large, optional)
 # remove-ai-watermarks-main/uv.lock
+
+# SQLite Database and Analytics artifacts
+*.db
+central-admin/venv/
+central-admin/__pycache__/
