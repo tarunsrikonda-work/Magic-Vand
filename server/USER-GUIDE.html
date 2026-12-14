@@ -73,19 +73,23 @@
       border-color: #fed7aa;
     }
     .warn strong { color: var(--warn); }
+    .table-wrap { overflow-x: auto; margin: 8px 0 16px; }
     table {
       width: 100%;
       border-collapse: collapse;
-      margin: 8px 0 16px;
       background: white;
+      margin: 0;
     }
     th, td {
       text-align: left;
       vertical-align: top;
       border-bottom: 1px solid var(--line);
-      padding: 10px 8px;
+      padding: 12px 10px;
     }
-    th { font-size: 0.85rem; }
+    th {
+      font-size: 0.85rem;
+      background: #f5f5f4;
+    }
     .steps { counter-reset: step; list-style: none; padding: 0; }
     .steps li {
       counter-increment: step;
@@ -98,13 +102,12 @@
       content: counter(step);
       width: 32px;
       height: 32px;
+      line-height: 32px;
       border-radius: 50%;
       background: var(--accent);
       color: white;
       font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      text-align: center;
     }
     footer {
       margin-top: 36px;
@@ -139,25 +142,31 @@
     <section>
       <h2>What Magic Vand does</h2>
       <p>You upload a file. Magic Vand gives you a new copy. The new file name ends with <strong>_clean</strong>. Send that copy onward.</p>
+      <div class="table-wrap">
       <table>
         <thead>
-          <tr><th>Magic Vand does this</th><th>Magic Vand leaves this as it is</th></tr>
+          <tr><th>What you upload</th><th>What you get back</th></tr>
         </thead>
         <tbody>
           <tr>
-            <td>Clears hidden file details, such as the creator name or the app name.</td>
-            <td>The words of the article. They stay exactly as written.</td>
+            <td>A Word file, a PDF, or a picture.</td>
+            <td>A new file. Its name ends with <strong>_clean</strong>.</td>
           </tr>
           <tr>
-            <td>Cleans pictures inside a Word or PDF file, and pictures you upload on their own.</td>
-            <td>A mark that Claude places in the writing. That mark stays in the article.</td>
+            <td>Hidden file details, such as a creator name or an app name.</td>
+            <td>Those details are cleared.</td>
           </tr>
           <tr>
-            <td>Works on Word (.docx), PDF, and pictures: JPG, PNG, GIF, TIFF, and SVG.</td>
-            <td>There is no Claude logo on the page for this tool to erase.</td>
+            <td>Pictures inside the file, or a picture on its own.</td>
+            <td>The pictures are cleaned. JPG, PNG, GIF, TIFF, and SVG are included.</td>
+          </tr>
+          <tr>
+            <td>The words of the article.</td>
+            <td>The words stay exactly as written.</td>
           </tr>
         </tbody>
       </table>
+      </div>
       <p>Use Magic Vand only on files your team created or is allowed to edit. It does not remove stock-agency or other paid watermarks from someone else’s pictures.</p>
     </section>
 
@@ -194,6 +203,7 @@
 
     <section>
       <h2>Which files you can upload</h2>
+      <div class="table-wrap">
       <table>
         <thead>
           <tr><th>File</th><th>What to do</th></tr>
@@ -205,11 +215,13 @@
           <tr><td>Picture (JPG, PNG, GIF, TIFF, SVG)</td><td>Upload the picture on its own, or leave it inside the Word or PDF file.</td></tr>
         </tbody>
       </table>
+      </div>
       <p>Leave the mode menu on <strong>Visible marks and metadata</strong>. The other two choices clean less, so the team does not use them for blogs.</p>
     </section>
 
     <section>
       <h2>If something goes wrong</h2>
+      <div class="table-wrap">
       <table>
         <thead>
           <tr><th>What you see</th><th>What to do</th></tr>
@@ -237,6 +249,7 @@
           </tr>
         </tbody>
       </table>
+      </div>
     </section>
 
     <section>

@@ -14,7 +14,7 @@ Aggregates every locally-readable signal into a single :class:`ProvenanceReport`
 Hard limit: a stripped image (re-encoded, screenshotted, social-media upload)
 loses all metadata, and the SynthID *pixel* watermark is not locally decodable
 (proprietary decoder). Absence of signals is therefore reported as ``Unknown``,
-never as "clean". See CLAUDE.md "SynthID detection is metadata-only".
+never as "clean". SynthID detection is metadata-only.
 """
 
 from __future__ import annotations
@@ -1251,7 +1251,7 @@ def _identify_from_evidence(
     # ── xAI / Grok EXIF signature scheme (no C2PA/SynthID/IPTC) ──────
     # Grok's only provenance signal: EXIF ImageDescription "Signature: <base64>"
     # + a UUID Artist. Distinct from exif_generator (which matches generator
-    # tokens); verified stable across 3 generations. See CLAUDE.md.
+    # tokens); verified stable across 3 generations. See the project notes.
     if evidence.xai_signature:
         signals.append(Signal("xai_signature", "EXIF Signature blob + UUID Artist", "high"))
         watermarks.append("xAI/Grok EXIF signature")

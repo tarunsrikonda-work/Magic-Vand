@@ -18,7 +18,6 @@ It also cleans pictures inside a Word or PDF file, and pictures you upload on th
 Pictures can be JPG, PNG, GIF, TIFF, or SVG.
 
 The words of the article stay exactly as written.
-Claude's mark in the writing stays too. There is no Claude logo to erase.
 
 Use this only on files your team created or is allowed to edit.
 
