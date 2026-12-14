@@ -1,27 +1,66 @@
-How to clean a Claude blog
+Magic Vand — how to clean a blog
+================================
 
-Do this once:
+Each person uses their own copy of this folder on their own computer.
+Files stay on that computer. They are not uploaded to a website.
+
+Send the whole unzipped folder. Do not send only this text file.
+
+
+What the tool does
+-------------------
+
+It clears hidden file details, such as the name of the person or app that created the file.
+It also cleans pictures inside a Word or PDF file, and pictures you upload on their own.
+Pictures can be JPG, PNG, GIF, TIFF, or SVG.
+
+The words of the article stay exactly as written.
+Claude's mark in the writing stays too. There is no Claude logo to erase.
+
+Use this only on files your team created or is allowed to edit.
+
+
+Do this once
+-------------
 
 1. Open https://www.python.org/downloads/ and click the yellow Download Python button.
 2. Open the downloaded file.
-3. On the first screen, tick the box at the bottom that says "Add python.exe to PATH". The tool will not start if this box is left empty.
+3. On the first screen, tick the box at the bottom that says "Add python.exe to PATH".
+   The tool will not start if this box is left empty.
 4. Click Install Now. If Windows asks for permission, click Yes.
 5. When it says the setup was successful, close the installer.
 
-Each time you need to clean a blog:
 
-1. Double-click start_server.bat in this folder.
-2. A black window opens. The first time, leave it alone for a few minutes while it finishes setting up. The computer needs internet for that first run.
-3. Leave the black window open the whole time. Closing it turns the tool off.
-4. A page opens in your browser. If it does not, open Chrome or Edge and go to http://localhost:5000
-5. Click Choose file and pick the Word or PDF blog.
-6. Leave the mode as it is.
-7. Click Clean file.
-8. Save the downloaded file. Its name ends with _clean. Use that file.
-9. When you are finished, close the black window.
+Each time you clean a file
+---------------------------
 
-If Word saved the blog as an older .doc file, open it in Word, choose Save As, pick Word Document (*.docx), and upload that file.
+1. Open the "server" folder.
+2. Double-click start_server.bat. Do not double-click the other files.
+3. A black window opens. The first time, leave it alone for a few minutes while it finishes setting up.
+   The computer needs internet for that first run.
+4. Leave the black window open the whole time. Closing it turns the tool off.
+5. A page opens in your browser. If it does not, open Chrome or Edge and go to http://localhost:5000
+6. Click Choose file and pick the Word file, PDF, or picture.
+7. Leave the mode as "Visible marks and metadata".
+8. Click Clean file.
+9. Save the downloaded file. Its name ends with _clean. Use that file.
+10. When you are finished, close the black window.
 
-The words of the blog stay the same. Claude’s mark in the wording stays too. There is no Claude logo to erase. The tool clears hidden file details and cleans pictures inside the file, including GIF, TIFF, and SVG. SynthID cleaning is only for Gemini or Veo pictures and needs an NVIDIA graphics card.
 
-Use this only on blogs your team created or is allowed to edit.
+If something looks wrong
+-------------------------
+
+- The page says a picture still has a credential.
+  That picture was not fully cleaned. Do not send the file until someone checks that picture.
+
+- Word saved the blog as an older .doc file.
+  Open it in Word, choose Save As, pick Word Document (*.docx), and upload that file.
+
+- The black window says Python is not installed.
+  Install Python again and tick "Add python.exe to PATH". Then double-click start_server.bat again.
+
+- The browser page does not open.
+  Check that the black window is still open, then go to http://localhost:5000
+
+- The first run stops or shows an install error.
+  Check that the computer is online, then close the black window and double-click start_server.bat again.
