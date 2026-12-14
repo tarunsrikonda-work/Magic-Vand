@@ -1,6 +1,9 @@
 Magic Vand — how to clean a blog
 ================================
 
+Open USER-GUIDE.html in this folder for the full team guide.
+You can also print that page to PDF from the browser.
+
 Each person uses their own copy of this folder on their own computer.
 Files stay on that computer. They are not uploaded to a website.
 

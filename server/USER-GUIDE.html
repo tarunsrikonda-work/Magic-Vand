@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Magic Vand — Team user guide</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1c1917;
+      --muted: #57534e;
+      --line: #e7e5e4;
+      --paper: #fafaf9;
+      --card: #ffffff;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --warn: #9a3412;
+      --warn-soft: #fff7ed;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .page {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 40px 24px 72px;
+    }
+    header {
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 20px;
+      margin-bottom: 28px;
+    }
+    .eyebrow {
+      margin: 0 0 6px;
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+      line-height: 1.2;
+    }
+    .lede { margin: 0; color: var(--muted); font-size: 1.05rem; }
+    h2 {
+      margin: 32px 0 10px;
+      font-size: 1.25rem;
+    }
+    p { margin: 0 0 12px; }
+    ol, ul { margin: 0 0 12px; padding-left: 1.25rem; }
+    li { margin: 6px 0; }
+    a { color: var(--accent); }
+    .card, .note, .warn {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--card);
+      padding: 16px 18px;
+      margin: 14px 0;
+    }
+    .note {
+      background: var(--accent-soft);
+      border-color: #99f6e4;
+    }
+    .warn {
+      background: var(--warn-soft);
+      border-color: #fed7aa;
+    }
+    .warn strong { color: var(--warn); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 16px;
+      background: white;
+    }
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line);
+      padding: 10px 8px;
+    }
+    th { font-size: 0.85rem; }
+    .steps { counter-reset: step; list-style: none; padding: 0; }
+    .steps li {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 12px;
+      margin: 0 0 12px;
+    }
+    .steps li::before {
+      content: counter(step);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: white;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    footer {
+      margin-top: 36px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    @media print {
+      body { background: white; }
+      .page { padding: 0; max-width: none; }
+      a { color: inherit; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <p class="eyebrow">Team guide</p>
+      <h1>Magic Vand</h1>
+      <p class="lede">How to clean a Word blog, a PDF, or a picture on your own computer.</p>
+    </header>
+
+    <section>
+      <h2>Who this is for</h2>
+      <p>This guide is for anyone on the content team. You do not need to know how the program works. Follow the steps in order.</p>
+      <div class="note">
+        <p>Each person keeps their own copy of the Magic Vand folder. The files you clean stay on your computer. Nothing is sent to a shared website.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>What Magic Vand does</h2>
+      <p>You upload a file. Magic Vand gives you a new copy. The new file name ends with <strong>_clean</strong>. Send that copy onward.</p>
+      <table>
+        <thead>
+          <tr><th>Magic Vand does this</th><th>Magic Vand leaves this as it is</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Clears hidden file details, such as the creator name or the app name.</td>
+            <td>The words of the article. They stay exactly as written.</td>
+          </tr>
+          <tr>
+            <td>Cleans pictures inside a Word or PDF file, and pictures you upload on their own.</td>
+            <td>A mark that Claude places in the writing. That mark stays in the article.</td>
+          </tr>
+          <tr>
+            <td>Works on Word (.docx), PDF, and pictures: JPG, PNG, GIF, TIFF, and SVG.</td>
+            <td>There is no Claude logo on the page for this tool to erase.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Use Magic Vand only on files your team created or is allowed to edit. It does not remove stock-agency or other paid watermarks from someone else’s pictures.</p>
+    </section>
+
+    <section>
+      <h2>Install Python once</h2>
+      <p>Do this on a new computer before the first clean. If Python is already installed and Magic Vand has opened before, skip to the next section.</p>
+      <ol class="steps">
+        <li>Open <a href="https://www.python.org/downloads/">python.org/downloads</a> and click the yellow <strong>Download Python</strong> button.</li>
+        <li>Open the downloaded file.</li>
+        <li>On the first screen, tick the box at the bottom that says <strong>Add python.exe to PATH</strong>. Magic Vand will not start if this box is left empty.</li>
+        <li>Click <strong>Install Now</strong>. If Windows asks for permission, click <strong>Yes</strong>.</li>
+        <li>When the setup says it was successful, close the installer.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Clean a file</h2>
+      <ol class="steps">
+        <li>Open the <strong>server</strong> folder inside Magic Vand.</li>
+        <li>Double-click <strong>start_server.bat</strong>. Leave the other files alone.</li>
+        <li>A black window opens. The first time, leave it alone for a few minutes. The computer needs internet for that first setup.</li>
+        <li>Leave the black window open the whole time you are cleaning. Closing it turns Magic Vand off.</li>
+        <li>A page opens in your browser. If it does not, open Chrome or Edge and go to <strong>http://localhost:5000</strong>.</li>
+        <li>Click <strong>Choose file</strong> and pick the Word file, the PDF, or the picture.</li>
+        <li>Leave the mode as <strong>Visible marks and metadata</strong>.</li>
+        <li>Click <strong>Clean file</strong>. Wait until the page offers a download.</li>
+        <li>Save the file. Its name ends with <strong>_clean</strong>. That is the file you use.</li>
+        <li>When you are finished for the day, close the black window.</li>
+      </ol>
+      <div class="warn">
+        <p><strong>Read the message under the download.</strong> If it says a picture still has a credential, a hidden note is still attached to a picture in that file. Do not send the file until someone checks that picture.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Which files you can upload</h2>
+      <table>
+        <thead>
+          <tr><th>File</th><th>What to do</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Word document (.docx)</td><td>Upload it as it is.</td></tr>
+          <tr><td>Older Word file (.doc)</td><td>Open it in Word, choose <strong>Save As</strong>, pick <strong>Word Document (*.docx)</strong>, then upload the new file.</td></tr>
+          <tr><td>PDF</td><td>Upload it as it is.</td></tr>
+          <tr><td>Picture (JPG, PNG, GIF, TIFF, SVG)</td><td>Upload the picture on its own, or leave it inside the Word or PDF file.</td></tr>
+        </tbody>
+      </table>
+      <p>Leave the mode menu on <strong>Visible marks and metadata</strong>. The other two choices clean less, so the team does not use them for blogs.</p>
+    </section>
+
+    <section>
+      <h2>If something goes wrong</h2>
+      <table>
+        <thead>
+          <tr><th>What you see</th><th>What to do</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>The black window says Python is not installed.</td>
+            <td>Install Python again and tick <strong>Add python.exe to PATH</strong>. Then double-click <strong>start_server.bat</strong>.</td>
+          </tr>
+          <tr>
+            <td>The browser page does not open.</td>
+            <td>Check that the black window is still open. Then go to <strong>http://localhost:5000</strong>.</td>
+          </tr>
+          <tr>
+            <td>The first run stops or shows an install error.</td>
+            <td>Check that the computer is online. Close the black window and double-click <strong>start_server.bat</strong> again.</td>
+          </tr>
+          <tr>
+            <td>The page says cleaning failed.</td>
+            <td>Close the black window, double-click <strong>start_server.bat</strong>, and try the file again. If it fails a second time, send the file name and a photo of the black window to the person who gave you this folder.</td>
+          </tr>
+          <tr>
+            <td>The page says a picture still has a credential.</td>
+            <td>Do not send that file yet. Ask someone to check the picture.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Everyday habits</h2>
+      <ul>
+        <li>Keep the Magic Vand folder in a place you can find, such as Documents.</li>
+        <li>Use the <strong>_clean</strong> file. Keep the original until you know the cleaned file opened correctly.</li>
+        <li>Open the cleaned Word or PDF file once and confirm the article text looks the same.</li>
+        <li>Close the black window when you are done, so the tool is not left running.</li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>Magic Vand runs only while the black window is open. To print this guide, use your browser’s Print command and choose Save as PDF.</p>
+    </footer>
+  </main>
+</body>
+</html>
