@@ -1342,23 +1342,35 @@ def _strip_jpeg_metadata_lossless(source_path: Path, output_path: Path) -> bool:
 
 # Fallback extension -> PIL save format, used only when the content sniff is
 # inconclusive (never for JPEG re-encode of lossless content).
-_EXT_TO_PIL_FORMAT = {".jpg": "JPEG", ".jpeg": "JPEG", ".webp": "WEBP", ".png": "PNG"}
+_EXT_TO_PIL_FORMAT = {
+    ".jpg": "JPEG",
+    ".jpeg": "JPEG",
+    ".webp": "WEBP",
+    ".png": "PNG",
+    ".gif": "GIF",
+    ".tif": "TIFF",
+    ".tiff": "TIFF",
+}
 
 
 def _sniff_image_format(head: bytes) -> str | None:
     """Actual raster format from a file's leading magic bytes (>= 12 bytes), as a PIL
-    format name ("JPEG"/"PNG"/"WEBP"), or None when unrecognized. The file EXTENSION is
+    format name, or None when unrecognized. The file EXTENSION is
     unreliable because an input may carry a mismatched one (for example, PNG content
     served as ``.jpg``). Choosing the save format by extension re-encodes a lossless PNG/WebP into a
     real JPEG, silently degrading the pixels -- so the strip routes on content instead.
-    ISOBMFF/GIF are handled before this point or fall through to PNG; only the
-    lossy-vs-lossless distinction that matters here is resolved."""
+    ISOBMFF is handled before this point. GIF and TIFF stay in their own containers
+    so a metadata strip does not rewrite them as PNG."""
     if head[:2] == b"\xff\xd8":
         return "JPEG"
     if head[:8] == b"\x89PNG\r\n\x1a\n":
         return "PNG"
     if head[:4] == b"RIFF" and head[8:12] == b"WEBP":
         return "WEBP"
+    if head[:6] in (b"GIF87a", b"GIF89a"):
+        return "GIF"
+    if head[:4] in (b"II*\x00", b"MM\x00*"):
+        return "TIFF"
     return None
 
 
@@ -1552,6 +1564,10 @@ def remove_ai_metadata(
             save_kwargs["lossless"] = True
             if img.mode == "P":  # WebP cannot encode palette mode
                 img = img.convert("RGBA" if "transparency" in img.info else "RGB")
+        elif fmt == "GIF" and img.mode not in ("P", "L", "1"):
+            img = img.convert("P")
+        elif fmt == "TIFF" and img.mode == "P":
+            img = img.convert("RGB")
 
         # Collect non-AI metadata
         kept_meta: dict[str, str] = {}

@@ -94,6 +94,11 @@ C2PA_AI_VENDORS: tuple[C2paAiVendor, ...] = (
         asserts_ai=True,
     ),
     _vendor(b"Canva", "Canva", "Canva (Magic Media)", "Canva"),
+    # Claude file credentials name the signer "Anthropic, PBC" and the
+    # certificate "Anthropic Claude Content Signing". They do not assert
+    # SynthID. The same label is listed twice so either token names the issuer.
+    _vendor(b"Anthropic, PBC", "Anthropic, PBC", "Claude (Anthropic)", "Anthropic"),
+    _vendor(b"Anthropic Claude Content Signing", "Anthropic, PBC", "Claude (Anthropic)", "Anthropic"),
     _vendor(b"Eleven Labs", "ElevenLabs", "ElevenLabs", "ElevenLabs"),
     _vendor(b"fal-ai", "fal.ai", "fal.ai", "fal.ai", asserts_ai=True),
     _vendor(b"Bria", "Bria Artificial Intelligence", "Bria AI", "Bria", asserts_ai=True),
@@ -107,6 +112,7 @@ C2PA_IDENTITY_AI_ORGS = frozenset(vendor.org for vendor in C2PA_AI_VENDORS if ve
 # Keep this attribution beside the issuer registry so every C2PA consumer has one
 # canonical source rather than maintaining a derived product map in identify.py.
 C2PA_CLAIM_GENERATOR_PLATFORMS: tuple[tuple[str, str], ...] = (
+    ("anthropic files", "Claude (Anthropic)"),
     ("higgsfield ai", "Higgsfield AI"),
     ("topaz labs image api", "Topaz Labs"),
     ("tiktok ad creative toolbox", "TikTok Ad Creative Toolbox"),
@@ -122,6 +128,7 @@ C2PA_AI_TOOLS = {
         ("DALL", "DALL-E"),
         ("Imagen", "Imagen"),
         ("Firefly", "Firefly"),
+        ("Anthropic Files", "Anthropic Files"),
     )
 }
 
@@ -175,6 +182,7 @@ AI_GENERATOR_TOKENS = frozenset(
 
 _C2PA_ACTION_NAMES = _tokens("created|converted|edited|filtered|cropped|resized|opened|placed|watermarked.unbound")
 C2PA_ACTIONS = {f"c2pa.{action}".encode(): action for action in _C2PA_ACTION_NAMES}
+C2PA_ACTIONS[b"com.anthropic.claude.provided"] = "claude.provided"
 
 
 # TC260 producer identity -> the mark key whose vendor signs with it now lives on the
