@@ -22,6 +22,6 @@ Each time you need to clean a blog:
 
 If Word saved the blog as an older .doc file, open it in Word, choose Save As, pick Word Document (*.docx), and upload that file.
 
-The words of the blog stay the same. The tool clears hidden file details and cleans pictures inside the file.
+The words of the blog stay the same. Claude’s mark in the wording stays too. There is no Claude logo to erase. The tool clears hidden file details and cleans pictures inside the file, including GIF, TIFF, and SVG. SynthID cleaning is only for Gemini or Veo pictures and needs an NVIDIA graphics card.
 
 Use this only on blogs your team created or is allowed to edit.

@@ -63,11 +63,11 @@
 <body>
   <main>
     <h1>Magic Vand</h1>
-    <p>Upload the Word (.docx) or PDF blog. File properties such as creator are cleared, and pictures inside the file are cleaned in the default mode. The article text stays as written. A picture can also be uploaded on its own. Invisible SynthID removal is {{ 'available' if capabilities.invisible else 'not available on this server' }}.</p>
+    <p>Upload the Word (.docx) or PDF blog, or a picture on its own. GIF, TIFF, and SVG pictures are included. In the default mode, file properties such as creator are cleared and pictures are cleaned. The article text stays as written, so Claude’s mark in the wording stays too. Claude does not add a corner logo. Invisible SynthID removal is only for Gemini or Veo pictures and is {{ 'available' if capabilities.invisible else 'not available on this computer' }}.</p>
     <form id="clean-form">
       <label>
         File
-        <input id="file" name="file" type="file" accept="image/*,.pdf,.docx" required>
+        <input id="file" name="file" type="file" accept="image/*,.svg,.pdf,.docx" required>
       </label>
       <label>
         Mode
@@ -122,6 +122,9 @@
         link.textContent = 'Download ' + link.download;
         status.textContent = '';
         status.append(link);
+        if (response.headers.get('X-Credential-Remaining') === 'yes') {
+          status.append(document.createTextNode(' A picture in this file still has a credential. Check that picture before you send the file.'));
+        }
         link.click();
       } catch (err) {
         status.className = 'error';

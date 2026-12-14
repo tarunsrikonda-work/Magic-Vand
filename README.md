@@ -11,6 +11,10 @@ Automatically removes AI watermarks, metadata, and provenance marks from images 
 | **Invisible watermark removal** (SynthID) | Images | Yes (NVIDIA CUDA) |
 | **Document cleaning** (PDF/DOCX metadata) | PDF, DOCX | No |
 
+## Claude blogs
+
+Word and PDF properties are cleared, and pictures inside the file are cleaned, including GIF, TIFF, and SVG. The article is not rewritten. Claude’s writing mark stays in the words. There is no Claude logo to erase. SynthID removal is only for Gemini or Veo pictures, and it needs an NVIDIA GPU.
+
 ## Setup (5 minutes)
 
 ### Step 1: Start the Server
