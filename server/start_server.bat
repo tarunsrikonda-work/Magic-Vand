@@ -53,8 +53,10 @@ if not exist "venv" (
 )
 
 echo [*] Starting server on http://localhost:5000
-echo [*] Press Ctrl+C to stop
+echo [*] Your browser should open. If it does not, open that address yourself.
+echo [*] Leave this window open while cleaning files. Press Ctrl+C to stop.
 echo.
+start "" cmd /c "timeout /t 3 /nobreak >nul & start http://localhost:5000"
 python app.py
 
 pause

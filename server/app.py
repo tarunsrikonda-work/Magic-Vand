@@ -15,10 +15,13 @@ import uuid
 import shutil
 import tempfile
 import traceback
+import zipfile
 from pathlib import Path
 from datetime import datetime
 
-from flask import Flask, request, jsonify, send_file
+from flask import Flask, request, jsonify, send_file, render_template
+from PIL import Image
+from pypdf import PdfReader, PdfWriter
 from flask_cors import CORS
 
 # Add the remove-ai-watermarks source to path
@@ -75,6 +78,12 @@ def check_metadata():
 
 
 # ─── Routes ───
+
+@app.route('/', methods=['GET'])
+def index():
+    """Browser upload page for the marketing team."""
+    return render_template('index.html', capabilities=get_capabilities())
+
 
 @app.route('/api/health', methods=['GET'])
 def health():
@@ -191,6 +200,9 @@ def process_file_path():
         mode: Removal mode
         type: File type hint
     """
+    if request.remote_addr not in ('127.0.0.1', '::1'):
+        return jsonify({'error': 'process-path is only available on this computer'}), 403
+
     file_path = request.form.get('file_path')
     if not file_path:
         return jsonify({'error': 'No file_path provided'}), 400
@@ -374,16 +386,25 @@ def process_document(input_path, output_path, mode):
     
     try:
         if ext == '.pdf':
-            _strip_pdf_metadata(input_path, output_path)
+            image_stats = _strip_pdf_metadata(input_path, output_path, mode)
             result['operations'].append({
                 'type': 'pdf_metadata',
-                'success': True
+                'success': True,
+                **image_stats,
             })
-        elif ext in ('.docx', '.doc'):
-            _strip_docx_metadata(input_path, output_path)
+        elif ext == '.docx':
+            image_stats = _strip_docx_metadata(input_path, output_path, mode)
             result['operations'].append({
                 'type': 'docx_metadata',
-                'success': True
+                'success': True,
+                **image_stats,
+            })
+        elif ext == '.doc':
+            shutil.copy2(str(input_path), str(output_path))
+            result['operations'].append({
+                'type': 'copy',
+                'success': True,
+                'note': 'Legacy .doc is not a zip file. Save as .docx and upload again.'
             })
         else:
             # Just copy for unsupported types
@@ -413,24 +434,69 @@ def process_document(input_path, output_path, mode):
         return result
 
 
-def _strip_pdf_metadata(input_path, output_path):
-    """Strip AI-related metadata from a PDF file."""
+def _clean_image_bytes(data, suffix, mode):
+    """Run the image cleaner on embedded picture bytes. Keep the original on failure."""
+    work_id = str(uuid.uuid4())[:8]
+    input_path = TEMP_DIR / f"{work_id}_embed_in{suffix}"
+    output_path = TEMP_DIR / f"{work_id}_embed_out{suffix}"
     try:
-        from pypdf import PdfReader, PdfWriter
-    except ImportError:
-        try:
-            from PyPDF2 import PdfReader, PdfWriter
-        except ImportError:
-            # Fallback: binary strip of known metadata markers
-            _binary_strip_pdf(input_path, output_path)
-            return
-    
+        input_path.write_bytes(data)
+        result = process_image(input_path, output_path, mode)
+        if result.get('success') and output_path.exists():
+            return output_path.read_bytes()
+    except Exception:
+        traceback.print_exc()
+    finally:
+        _safe_delete(input_path)
+        _safe_delete(output_path)
+    return data
+
+
+def _clean_pil_image(image, mode):
+    """Clean a PIL image and return the cleaned image."""
+    work_id = str(uuid.uuid4())[:8]
+    input_path = TEMP_DIR / f"{work_id}_pil_in.png"
+    output_path = TEMP_DIR / f"{work_id}_pil_out.png"
+    try:
+        image.save(input_path, format='PNG')
+        result = process_image(input_path, output_path, mode)
+        if result.get('success') and output_path.exists():
+            with Image.open(output_path) as cleaned:
+                return cleaned.convert(image.mode) if image.mode in ('RGB', 'RGBA') else cleaned.copy()
+    except Exception:
+        traceback.print_exc()
+    finally:
+        _safe_delete(input_path)
+        _safe_delete(output_path)
+    return image
+
+
+def _strip_pdf_metadata(input_path, output_path, mode='metadata'):
+    """Strip AI-related metadata from a PDF file and clean embedded pictures."""
     reader = PdfReader(str(input_path))
     writer = PdfWriter()
     
     # Copy all pages
     for page in reader.pages:
         writer.add_page(page)
+
+    images_cleaned = 0
+    images_skipped = 0
+    for page in writer.pages:
+        try:
+            images = list(page.images)
+        except Exception:
+            continue
+        for image_file in images:
+            if image_file.image is None:
+                images_skipped += 1
+                continue
+            try:
+                image_file.replace(_clean_pil_image(image_file.image, mode))
+                images_cleaned += 1
+            except Exception:
+                images_skipped += 1
+                traceback.print_exc()
     
     # Remove metadata that reveals AI origin
     writer.add_metadata({
@@ -445,6 +511,7 @@ def _strip_pdf_metadata(input_path, output_path):
     
     with open(str(output_path), 'wb') as f:
         writer.write(f)
+    return {'images_cleaned': images_cleaned, 'images_skipped': images_skipped}
 
 
 def _binary_strip_pdf(input_path, output_path):
@@ -454,14 +521,9 @@ def _binary_strip_pdf(input_path, output_path):
     shutil.copy2(str(input_path), str(output_path))
 
 
-def _strip_docx_metadata(input_path, output_path):
-    """Strip metadata from a DOCX file (ZIP-based format)."""
-    import zipfile
-    import xml.etree.ElementTree as ET
-    
-    shutil.copy2(str(input_path), str(output_path))
-    
-    # DOCX is a ZIP file. Modify docProps/core.xml to remove AI indicators
+def _strip_docx_metadata(input_path, output_path, mode='metadata'):
+    """Strip metadata from a DOCX file and clean pictures stored in word/media."""
+    images_cleaned = 0
     try:
         with zipfile.ZipFile(str(input_path), 'r') as zin:
             with zipfile.ZipFile(str(output_path), 'w') as zout:
@@ -469,15 +531,23 @@ def _strip_docx_metadata(input_path, output_path):
                     data = zin.read(item.filename)
                     
                     if item.filename == 'docProps/core.xml':
-                        # Parse and clean metadata
                         data = _clean_docx_core_xml(data)
                     elif item.filename == 'docProps/app.xml':
                         data = _clean_docx_app_xml(data)
+                    elif item.filename.startswith('word/media/'):
+                        suffix = Path(item.filename).suffix.lower()
+                        if suffix in IMAGE_EXTENSIONS:
+                            cleaned = _clean_image_bytes(data, suffix, mode)
+                            if cleaned != data:
+                                images_cleaned += 1
+                            data = cleaned
                     
                     zout.writestr(item, data)
     except Exception:
-        # If ZIP manipulation fails, keep the simple copy
+        traceback.print_exc()
         shutil.copy2(str(input_path), str(output_path))
+        return {'images_cleaned': 0, 'images_skipped': 0}
+    return {'images_cleaned': images_cleaned, 'images_skipped': 0}
 
 
 def _clean_docx_core_xml(data):
@@ -566,15 +636,15 @@ def _safe_delete(path):
 
 if __name__ == '__main__':
     print("=" * 50)
-    print("  Clawd AI — Watermark Removal Server")
+    print("  Clawd AI - Watermark Removal Server")
     print("=" * 50)
     print()
     
     caps = get_capabilities()
-    print(f"  Visible removal:   {'✓ Available' if caps['visible'] else '✗ Not installed'}")
-    print(f"  Metadata stripping: {'✓ Available' if caps['metadata'] else '✗ Not installed'}")
-    print(f"  Document cleaning:  ✓ Available")
-    print(f"  Invisible removal: {'✓ GPU: ' + (caps.get('gpu') or '') if caps['invisible'] else '✗ No CUDA GPU'}")
+    print(f"  Visible removal:   {'OK' if caps['visible'] else 'Not installed'}")
+    print(f"  Metadata stripping: {'OK' if caps['metadata'] else 'Not installed'}")
+    print("  Document cleaning:  OK")
+    print(f"  Invisible removal: {'GPU: ' + (caps.get('gpu') or '') if caps['invisible'] else 'No CUDA GPU'}")
     print()
     print(f"  Server: http://localhost:5000")
     print(f"  Temp:   {TEMP_DIR}")
@@ -582,4 +652,4 @@ if __name__ == '__main__':
     print("  Ready! Keep this window open while using the extension.")
     print("=" * 50)
     
-    app.run(host='127.0.0.1', port=5000, debug=False)
+    app.run(host='0.0.0.0', port=5000, debug=False)

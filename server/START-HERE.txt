@@ -1,0 +1,27 @@
+How to clean a Claude blog
+
+Do this once:
+
+1. Open https://www.python.org/downloads/ and click the yellow Download Python button.
+2. Open the downloaded file.
+3. On the first screen, tick the box at the bottom that says "Add python.exe to PATH". The tool will not start if this box is left empty.
+4. Click Install Now. If Windows asks for permission, click Yes.
+5. When it says the setup was successful, close the installer.
+
+Each time you need to clean a blog:
+
+1. Double-click start_server.bat in this folder.
+2. A black window opens. The first time, leave it alone for a few minutes while it finishes setting up. The computer needs internet for that first run.
+3. Leave the black window open the whole time. Closing it turns the tool off.
+4. A page opens in your browser. If it does not, open Chrome or Edge and go to http://localhost:5000
+5. Click Choose file and pick the Word or PDF blog.
+6. Leave the mode as it is.
+7. Click Clean file.
+8. Save the downloaded file. Its name ends with _clean. Use that file.
+9. When you are finished, close the black window.
+
+If Word saved the blog as an older .doc file, open it in Word, choose Save As, pick Word Document (*.docx), and upload that file.
+
+The words of the blog stay the same. The tool clears hidden file details and cleans pictures inside the file.
+
+Use this only on blogs your team created or is allowed to edit.
