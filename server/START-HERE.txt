@@ -58,8 +58,8 @@ If something looks wrong
 - Word saved the blog as an older .doc file.
   Open it in Word, choose Save As, pick Word Document (*.docx), and upload that file.
 
-- The black window says Python is not installed.
-  Install Python again and tick "Add python.exe to PATH". Then double-click start_server.bat again.
+- The black window says Python is not installed, then closes after a key is pressed.
+  That is expected. Open PYTHON-SETUP.html in this folder and follow it.
 
 - The browser page does not open.
   Check that the black window is still open, then go to http://localhost:5000
