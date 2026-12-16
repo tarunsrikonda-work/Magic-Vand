@@ -1,6 +1,9 @@
 Magic Vand — how to clean a blog
 ================================
 
+Open USER-GUIDE.html in this folder for the full team guide.
+You can also print that page to PDF from the browser.
+
 Each person uses their own copy of this folder on their own computer.
 Files stay on that computer. They are not uploaded to a website.
 
@@ -15,7 +18,6 @@ It also cleans pictures inside a Word or PDF file, and pictures you upload on th
 Pictures can be JPG, PNG, GIF, TIFF, or SVG.
 
 The words of the article stay exactly as written.
-Claude's mark in the writing stays too. There is no Claude logo to erase.
 
 Use this only on files your team created or is allowed to edit.
 
@@ -56,8 +58,8 @@ If something looks wrong
 - Word saved the blog as an older .doc file.
   Open it in Word, choose Save As, pick Word Document (*.docx), and upload that file.
 
-- The black window says Python is not installed.
-  Install Python again and tick "Add python.exe to PATH". Then double-click start_server.bat again.
+- The black window says Python is not installed, then closes after a key is pressed.
+  That is expected. Open PYTHON-SETUP.html in this folder and follow it.
 
 - The browser page does not open.
   Check that the black window is still open, then go to http://localhost:5000

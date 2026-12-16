@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Magic Vand — If the black window closes</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1c1917;
+      --muted: #57534e;
+      --line: #e7e5e4;
+      --paper: #fafaf9;
+      --card: #ffffff;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --warn: #9a3412;
+      --warn-soft: #fff7ed;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .page {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 40px 24px 72px;
+    }
+    header {
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 20px;
+      margin-bottom: 28px;
+    }
+    .eyebrow {
+      margin: 0 0 6px;
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+      line-height: 1.2;
+    }
+    .lede { margin: 0; color: var(--muted); font-size: 1.05rem; }
+    h2 {
+      margin: 32px 0 10px;
+      font-size: 1.25rem;
+    }
+    p { margin: 0 0 12px; }
+    .note, .warn {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin: 14px 0;
+    }
+    .note {
+      background: var(--accent-soft);
+      border-color: #99f6e4;
+    }
+    .warn {
+      background: var(--warn-soft);
+      border-color: #fed7aa;
+    }
+    .warn strong { color: var(--warn); }
+    .quote {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.9rem;
+      background: #1c1917;
+      color: #fafaf9;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 14px 0 18px;
+      white-space: pre-wrap;
+    }
+    .steps { counter-reset: step; list-style: none; padding: 0; margin: 0 0 12px; }
+    .steps li {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 12px;
+      margin: 0 0 12px;
+    }
+    .steps li::before {
+      content: counter(step);
+      width: 32px;
+      height: 32px;
+      line-height: 32px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: white;
+      font-weight: 700;
+      text-align: center;
+    }
+    .table-wrap { overflow-x: auto; margin: 8px 0 16px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      margin: 0;
+    }
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line);
+      padding: 12px 10px;
+    }
+    th {
+      font-size: 0.85rem;
+      background: #f5f5f4;
+    }
+    a { color: var(--accent); }
+    footer {
+      margin-top: 36px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    @media print {
+      body { background: white; }
+      .page { padding: 0; max-width: none; }
+      a { color: inherit; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <p class="eyebrow">Team troubleshooting</p>
+      <h1>If the black window closes</h1>
+      <p class="lede">This page is for anyone who opens Magic Vand and sees a Python error. Follow the steps in order. No extra software knowledge is needed.</p>
+    </header>
+
+    <section>
+      <h2>What this message means</h2>
+      <p>The black window may look like this:</p>
+      <div class="quote">[ERROR] Python is not installed or not in PATH.
+Please install Python 3.11+ from https://python.org
+IMPORTANT: When installing, make sure to check "Add python.exe to PATH"
+Press any key to continue . . .</div>
+      <div class="warn">
+        <p><strong>Pressing a key does not start Magic Vand.</strong> It only closes the window. That is expected. Python is missing, or Windows cannot find it.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Fix it once</h2>
+      <ol class="steps">
+        <li>Close the black window if it is still open.</li>
+        <li>Open a browser and go to <a href="https://www.python.org/downloads/">https://www.python.org/downloads/</a>.</li>
+        <li>Click the yellow <strong>Download Python</strong> button. Use that site. Do not use the Microsoft Store.</li>
+        <li>Open the downloaded file.</li>
+        <li>On the first screen, tick the box at the bottom that says <strong>Add python.exe to PATH</strong>. Magic Vand will not start if this box is left empty.</li>
+        <li>Click <strong>Install Now</strong>. If Windows asks for permission, click <strong>Yes</strong>.</li>
+        <li>When the setup says it was successful, close the installer.</li>
+        <li>Restart the computer so Windows can find Python.</li>
+        <li>Open the Magic Vand folder, then the <strong>server</strong> folder, and double-click <strong>start_server.bat</strong>.</li>
+        <li>Leave the new black window open. Do not close it while using the tool. The first successful run can take a few minutes and needs internet.</li>
+      </ol>
+      <div class="note">
+        <p>The tool is ready when a browser page opens. If it does not, open Chrome or Edge and go to <strong>http://localhost:5000</strong>. Keep the black window open.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>If Python was installed earlier</h2>
+      <p>The same error appears when Python is already on the computer, but the PATH box was not ticked during setup.</p>
+      <ol class="steps">
+        <li>Open the Python installer again from Downloads, or download a fresh copy from <a href="https://www.python.org/downloads/">python.org/downloads</a>.</li>
+        <li>If the installer offers <strong>Modify</strong> or <strong>Repair</strong>, choose that.</li>
+        <li>Make sure <strong>Add python.exe to PATH</strong> is ticked, or look for an option that adds Python to PATH and turn it on.</li>
+        <li>Finish the installer, then restart the computer.</li>
+        <li>Double-click <strong>start_server.bat</strong> again and leave the black window open.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>How to tell it worked</h2>
+      <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>What appears</th><th>What it means</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>The black window still says Python is not installed.</td>
+            <td>Python is still missing from PATH. Repeat the install, tick the PATH box, and restart.</td>
+          </tr>
+          <tr>
+            <td>The black window stays open and mentions installing or starting a server.</td>
+            <td>This is the right window. Leave it open.</td>
+          </tr>
+          <tr>
+            <td>A page titled Magic Vand opens in the browser.</td>
+            <td>The tool is ready. Choose a file and click <strong>Clean file</strong>.</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Still stuck</h2>
+      <p>Send the person who shared Magic Vand:</p>
+      <ul>
+        <li>A photo of the black window.</li>
+        <li>A photo of the first Python installer screen, showing whether <strong>Add python.exe to PATH</strong> is ticked.</li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>This page can be printed from the browser with Print, then Save as PDF. Keep it with the Magic Vand folder.</p>
+    </footer>
+  </main>
+</body>
+</html>

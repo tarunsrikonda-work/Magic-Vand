@@ -992,7 +992,7 @@ def _xai_signature_impl(image_path: Path) -> bool:
     Grok image downloads (Aurora model) carry no C2PA, XMP, SynthID, or IPTC --
     their only provenance signal is a private EXIF pair: ``ImageDescription`` =
     ``"Signature: <base64>"`` together with ``Artist`` = the image UUID. Verified
-    stable across three independent generations (2026-05-26; see CLAUDE.md). The
+    stable across three independent generations (2026-05-26; see the project notes). The
     signature is xAI's and is not locally verifiable (no public key); detection
     keys on this distinctive, low-false-positive shape, not on the signature's
     validity. It survives only on the *original* JPEG download -- the web-UI
@@ -1126,7 +1126,7 @@ def get_ai_metadata(image_path: Path) -> dict[str, str]:
 
     # PIL may not open AVIF/HEIF/JPEG-XL without optional plugins (and a
     # third-party plugin autoload can raise a non-OSError); fall through to the
-    # C2PA/binary path on any open failure. See CLAUDE.md.
+    # C2PA/binary path on any open failure. See the project notes..
     try:
         with Image.open(image_path) as img:
             for key, value in img.info.items():

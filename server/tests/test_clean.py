@@ -155,7 +155,7 @@ class CleanFilesTest(unittest.TestCase):
         self.assertIn(b"Anthropic, PBC", issuers)
         anthropic = next(vendor for vendor in C2PA_AI_VENDORS if vendor.issuer == b"Anthropic, PBC")
         self.assertFalse(anthropic.synthid)
-        self.assertIn(("anthropic files", "Claude (Anthropic)"), C2PA_CLAIM_GENERATOR_PLATFORMS)
+        self.assertIn(("anthropic files", "Anthropic"), C2PA_CLAIM_GENERATOR_PLATFORMS)
         self.assertEqual(C2PA_ACTIONS[b"com.anthropic.claude.provided"], "claude.provided")
 
         info = {}

@@ -1,6 +1,6 @@
 # Magic Vand - AI — Watermark Remover Extension
 
-Automatically removes AI watermarks, metadata, and provenance marks from images and documents downloaded from Claude, ChatGPT, Gemini, and other AI platforms.
+Automatically removes AI watermarks, metadata, and provenance marks from images and documents.
 
 ## What it does
 
@@ -11,9 +11,9 @@ Automatically removes AI watermarks, metadata, and provenance marks from images 
 | **Invisible watermark removal** (SynthID) | Images | Yes (NVIDIA CUDA) |
 | **Document cleaning** (PDF/DOCX metadata) | PDF, DOCX | No |
 
-## Claude blogs
+## Blogs
 
-Word and PDF properties are cleared, and pictures inside the file are cleaned, including GIF, TIFF, and SVG. The article is not rewritten. Claude’s writing mark stays in the words. There is no Claude logo to erase. SynthID removal is only for Gemini or Veo pictures, and it needs an NVIDIA GPU.
+Word and PDF properties are cleared, and pictures inside the file are cleaned, including GIF, TIFF, and SVG. The article text stays as written. SynthID removal is only for Gemini or Veo pictures, and it needs an NVIDIA GPU.
 
 ## Setup (5 minutes)
 
@@ -39,7 +39,7 @@ Word and PDF properties are cleared, and pictures inside the file are cleaned, i
 
 ### Step 3: Use it
 
-- **Automatic**: Download any image from Claude/Gemini/ChatGPT — it gets cleaned automatically
+- **Automatic**: Download any image — it gets cleaned automatically
 - **Manual**: Right-click any image on any page → **"🧹 Remove AI Watermark"**
 - **On-page**: Hover over images on AI platforms → click the 🧹 button that appears
 
